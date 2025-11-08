@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Лисья Копилка</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500, #ffff00, #2ecc71, #3498db, #9b59b6, #ff6b6b);
+            background-size: 400% 400%;
+            animation: rainbow 10s ease infinite;
+            min-height: 100vh;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            color: #e67e22;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .fox-emoji {
+            font-size: 3em;
+            display: block;
+            margin: 10px 0;
+        }
+        
+        .balance {
+            font-size: 3em;
+            font-weight: bold;
+            color: #2ecc71;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .free-balance {
+            font-size: 1.5em;
+            color: #3498db;
+            margin: 10px 0;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin: 25px 0;
+            border-bottom: 2px solid #e67e22;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 10px 10px 0 0;
+            margin: 0 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: #e67e22;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            text-align: left;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 25px 0;
+        }
+        
+        button {
+            padding: 12px 20px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        
+        .income-btn {
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+            color: white;
+        }
+        
+        .expense-btn {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        .goal-btn {
+            background: linear-gradient(45deg, #9b59b6, #8e44ad);
+            color: white;
+        }
+        
+        .transfer-btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+        
+        .upload-btn {
+            background: linear-gradient(45deg, #e67e22, #d35400);
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+        
+        .edit-btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 6px 12px;
+            font-size: 0.9em;
+            margin: 0 2px;
+        }
+        
+        .delete-btn {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 6px 12px;
+            font-size: 0.9em;
+            margin: 0 2px;
+        }
+        
+        .save-btn {
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9em;
+            margin: 0 5px;
+        }
+        
+        .cancel-btn {
+            background: linear-gradient(45deg, #95a5a6, #7f8c8d);
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9em;
+            margin: 0 5px;
+        }
+        
+        input, select {
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 5px;
+            transition: border-color 0.3s;
+            width: 200px;
+        }
+        
+        input:focus, select:focus {
+            border-color: #e67e22;
+            outline: none;
+        }
+        
+        .history, .goals-list {
+            margin-top: 30px;
+        }
+        
+        .transaction, .goal-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            border-left: 5px solid #ccc;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .transaction:hover, .goal-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .income { 
+            border-left-color: #2ecc71; 
+            background: rgba(46, 204, 113, 0.15);
+        }
+        
+        .expense { 
+            border-left-color: #e74c3c; 
+            background: rgba(231, 76, 60, 0.15);
+        }
+        
+        .transfer {
+            border-left-color: #9b59b6;
+            background: rgba(155, 89, 182, 0.15);
+        }
+        
+        .goal-item {
+            border-left-color: #9b59b6;
+            background: rgba(155, 89, 182, 0.15);
+        }
+        
+        .fox-message {
+            color: #e67e22;
+            font-style: italic;
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+        
+        .transaction-actions, .goal-actions {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .transaction-content, .goal-content {
+            margin-right: 140px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .goal-image {
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 10px;
+            margin: 10px 0;
+            object-fit: cover;
+            border: 3px solid #9b59b6;
+        }
+        
+        .goal-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .transfer-section {
+            background: rgba(52, 152, 219, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .goal-form {
+            background: rgba(155, 89, 182, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .upload-section {
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(230, 126, 34, 0.1);
+            border-radius: 10px;
+            border: 2px dashed #e67e22;
+        }
+        
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            margin: 10px auto;
+            display: none;
+            border-radius: 10px;
+            border: 3px solid #e67e22;
+            object-fit: cover;
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-input-label {
+            display: inline-block;
+            padding: 12px 20px;
+            background: linear-gradient(45deg, #e67e22, #d35400);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .file-input-label:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .edit-form {
+            background: rgba(52, 152, 219, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border: 2px solid #3498db;
+        }
+        
+        .edit-buttons {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .upload-info {
+            margin: 10px 0;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        
+        .input-group {
+            margin: 10px 0;
+        }
+        
+        .edit-input {
+            margin: 5px 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="fox-emoji">🦊</div>
+        <h1>Лисья Копилка</h1>
+        <div class="fox-message" id="foxMessage">Лисичка поможет считать деньги и достигать целей!</div>
+        
+        <div class="balance" id="totalBalance">0 ₽</div>
+        <div class="free-balance" id="freeBalance">Свободные средства: 0 ₽</div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('operations')">💵 Операции</button>
+            <button class="tab" onclick="switchTab('goals')">🎯 Цели</button>
+        </div>
+
+        <!-- Вкладка операций -->
+        <div id="operations-tab" class="tab-content active">
+            <div class="buttons">
+                <button class="income-btn" id="incomeBtn">💵 Доход</button>
+                <button class="expense-btn" id="expenseBtn">🛒 Расход</button>
+            </div>
+
+            <div class="input-group">
+                <input type="number" id="amount" placeholder="Сумма в рублях">
+                <input type="text" id="description" placeholder="Описание операции">
+            </div>
+
+            <div class="history">
+                <h3>📊 История операций:</h3>
+                <div id="history"></div>
+            </div>
+        </div>
+
+        <!-- Вкладка целей -->
+        <div id="goals-tab" class="tab-content">
+            <div class="goal-form">
+                <h3>🎯 Добавить новую цель</h3>
+                <div class="input-group">
+                    <input type="text" id="goalName" placeholder="Название цели">
+                    <input type="number" id="goalAmount" placeholder="Сумма цели">
+                </div>
+                
+                <div class="upload-section">
+                    <h4>📸 Загрузите фото цели</h4>
+                    <div class="file-input-wrapper">
+                        <div class="file-input-label">📁 Выбрать фото с компьютера</div>
+                        <input type="file" id="goalImageUpload" accept="image/*">
+                    </div>
+                    <div class="upload-info">
+                        Можно загрузить JPG, PNG или GIF (макс. 5MB)
+                    </div>
+                    <img id="imagePreview" class="image-preview" alt="Предпросмотр">
+                    <div id="fileName" style="margin: 10px 0; font-style: italic;"></div>
+                </div>
+                
+                <button class="goal-btn" id="addGoalBtn">➕ Добавить цель</button>
+            </div>
+
+            <div class="transfer-section">
+                <h3>💸 Перевести на цель</h3>
+                <div class="input-group">
+                    <input type="number" id="transferAmount" placeholder="Сумма перевода">
+                    <select id="transferGoal">
+                        <option value="">Выберите цель</option>
+                    </select>
+                </div>
+                <button class="transfer-btn" id="transferBtn">🔄 Перевести</button>
+            </div>
+
+            <div class="goals-list">
+                <h3>📈 Мои цели:</h3>
+                <div id="goals"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Глобальные переменные
+        let freeBalance = 0;
+        let transactions = [];
+        let goals = [];
+        let currentImageData = null;
+        let editingTransactionId = null;
+        
+        const foxMessages = [
+            "Умная лиса всегда считает деньги!",
+            "Отличная финансовая стратегия!",
+            "Лисичка одобряет твои решения!",
+            "Деньги любят счет!",
+            "Ты становишься финансово грамотным!",
+            "Лисичка гордится тобой!",
+            "Продолжай в том же духе!",
+            "Отличное управление деньгами!",
+            "Цели помогают мечтам сбываться!",
+            "Маленькие шаги к большой цели!"
+        ];
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Страница загружена, инициализируем кнопки...');
+            
+            // Назначаем обработчики для кнопок операций
+            document.getElementById('incomeBtn').addEventListener('click', function() {
+                console.log('Нажата кнопка Доход');
+                addTransaction('income');
+            });
+            
+            document.getElementById('expenseBtn').addEventListener('click', function() {
+                console.log('Нажата кнопка Расход');
+                addTransaction('expense');
+            });
+            
+            // Назначаем обработчики для кнопок целей
+            document.getElementById('addGoalBtn').addEventListener('click', function() {
+                console.log('Нажата кнопка Добавить цель');
+                addGoal();
+            });
+            
+            document.getElementById('transferBtn').addEventListener('click', function() {
+                console.log('Нажата кнопка Перевести');
+                transferToGoal();
+            });
+            
+            // Обработчик для загрузки изображений
+            document.getElementById('goalImageUpload').addEventListener('change', function(e) {
+                previewImage(e.target);
+            });
+            
+            // Загружаем сохраненные данные
+            loadSavedData();
+            
+            console.log('Все кнопки инициализированы!');
+        });
+
+        function getRandomFoxMessage() {
+            return foxMessages[Math.floor(Math.random() * foxMessages.length)];
+        }
+
+        function generateId() {
+            return Date.now() + Math.random().toString(36).substr(2, 9);
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.querySelector(`.tab[onclick="switchTab('${tabName}')"]`).classList.add('active');
+        }
+
+        // Функция предпросмотра изображения
+        function previewImage(input) {
+            const preview = document.getElementById('imagePreview');
+            const fileName = document.getElementById('fileName');
+            
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                
+                // Проверяем размер файла
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Файл слишком большой! Максимальный размер - 5MB.');
+                    input.value = '';
+                    return;
+                }
+                
+                // Проверяем тип файла
+                if (!file.type.match('image.*')) {
+                    alert('Пожалуйста, выберите файл изображения (JPG, PNG, GIF)');
+                    input.value = '';
+                    return;
+                }
+                
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    currentImageData = e.target.result;
+                    fileName.textContent = `Файл: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+                }
+                
+                reader.onerror = function() {
+                    alert('Ошибка при загрузке файла!');
+                    preview.style.display = 'none';
+                    currentImageData = null;
+                    fileName.textContent = '';
+                }
+                
+                reader.readAsDataURL(file);
+            } else {
+                preview.style.display = 'none';
+                currentImageData = null;
+                fileName.textContent = '';
+            }
+        }
+
+        // Основные функции операций
+        function addTransaction(type) {
+            const amountInput = document.getElementById('amount');
+            const descInput = document.getElementById('description');
+            
+            const amount = parseInt(amountInput.value);
+            let description = descInput.value.trim();
+
+            // Проверяем ввод
+            if (!amount || amount <= 0) {
+                alert('Введите корректную сумму!');
+                return;
+            }
+
+            if (!description) {
+                description = type === 'income' ? 'Доход' : 'Расход';
+            }
+
+            // Создаем транзакцию
+            const transaction = {
+                id: generateId(),
+                type: type,
+                amount: amount,
+                description: description,
+                date: new Date().toLocaleString()
+            };
+            
+            console.log('Добавляем транзакцию:', transaction);
+            
+            // Добавляем в массив
+            transactions.push(transaction);
+            
+            // Обновляем баланс
+            if (type === 'income') {
+                freeBalance += amount;
+            } else {
+                freeBalance -= amount;
+            }
+            
+            // Обновляем отображение
+            updateDisplay();
+            
+            // Очищаем поля и показываем сообщение
+            amountInput.value = '';
+            descInput.value = '';
+            document.getElementById('foxMessage').textContent = getRandomFoxMessage();
+            
+            console.log('Транзакция добавлена! Новый баланс:', freeBalance);
+        }
+
+        function addGoal() {
+            const nameInput = document.getElementById('goalName');
+            const amountInput = document.getElementById('goalAmount');
+            
+            const name = nameInput.value.trim();
+            const amount = parseInt(amountInput.value);
+
+            // Проверяем ввод
+            if (!name) {
+                alert('Введите название цели!');
+                return;
+            }
+
+            if (!amount || amount <= 0) {
+                alert('Введите корректную сумму цели!');
+                return;
+            }
+
+            // Используем загруженное фото или заглушку
+            const imageData = currentImageData || 'https://via.placeholder.com/150x150/9b59b6/white?text=🎯';
+
+            // Создаем цель
+            const goal = {
+                id: generateId(),
+                name: name,
+                targetAmount: amount,
+                currentAmount: 0,
+                image: imageData,
+                created: new Date().toLocaleDateString()
+            };
+
+            console.log('Добавляем цель:', goal);
+            
+            // Добавляем в массив
+            goals.push(goal);
+            
+            // Обновляем отображение
+            updateGoalsDisplay();
+            updateTransferSelect();
+            
+            // Очищаем форму
+            nameInput.value = '';
+            amountInput.value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('fileName').textContent = '';
+            document.getElementById('goalImageUpload').value = '';
+            currentImageData = null;
+            
+            document.getElementById('foxMessage').textContent = 'Новая цель добавлена!';
+        }
+
+        function transferToGoal() {
+            const amountInput = document.getElementById('transferAmount');
+            const goalSelect = document.getElementById('transferGoal');
+            
+            const amount = parseInt(amountInput.value);
+            const goalId = goalSelect.value;
+
+            // Проверяем ввод
+            if (!amount || amount <= 0) {
+                alert('Введите корректную сумму!');
+                return;
+            }
+
+            if (!goalId) {
+                alert('Выберите цель!');
+                return;
+            }
+
+            if (amount > freeBalance) {
+                alert('Недостаточно свободных средств!');
+                return;
+            }
+
+            // Находим цель
+            const goal = goals.find(g => g.id === goalId);
+            if (!goal) {
+                alert('Цель не найдена!');
+                return;
+            }
+
+            // Создаем транзакцию перевода
+            const transaction = {
+                id: generateId(),
+                type: 'transfer',
+                amount: amount,
+                description: `Перевод на цель: ${goal.name}`,
+                date: new Date().toLocaleString()
+            };
+
+            console.log('Создаем перевод:', transaction);
+            
+            // Добавляем транзакцию
+            transactions.push(transaction);
+            
+            // Обновляем баланс
+            freeBalance -= amount;
+            
+            // Обновляем отображение
+            updateDisplay();
+            
+            // Очищаем поля
+            amountInput.value = '';
+            goalSelect.value = '';
+            
+            document.getElementById('foxMessage').textContent = `Успешно переведено ${amount} ₽ на цель "${goal.name}"!`;
+        }
+
+        // Функции редактирования операций
+        function startEditTransaction(transactionId) {
+            console.log('Начинаем редактирование транзакции:', transactionId);
+            
+            const transaction = transactions.find(t => t.id === transactionId);
+            if (!transaction) {
+                alert('Операция не найдена!');
+                return;
+            }
+
+            editingTransactionId = transactionId;
+            
+            // Скрываем все формы редактирования
+            document.querySelectorAll('.edit-form').forEach(form => {
+                form.style.display = 'none';
+            });
+            
+            // Показываем форму редактирования для этой транзакции
+            const editForm = document.getElementById(`edit-form-${transactionId}`);
+            if (editForm) {
+                editForm.style.display = 'block';
+                
+                // Заполняем поля текущими значениями
+                const amountInput = editForm.querySelector('.edit-amount');
+                const descInput = editForm.querySelector('.edit-description');
+                const typeSelect = editForm.querySelector('.edit-type');
+                
+                if (amountInput) amountInput.value = transaction.amount;
+                if (descInput) descInput.value = transaction.description;
+                if (typeSelect) typeSelect.value = transaction.type;
+            }
+        }
+
+        function saveEditTransaction(transactionId) {
+            console.log('Сохраняем изменения для транзакции:', transactionId);
+            
+            const editForm = document.getElementById(`edit-form-${transactionId}`);
+            if (!editForm) {
+                alert('Форма редактирования не найдена!');
+                return;
+            }
+            
+            const amountInput = editForm.querySelector('.edit-amount');
+            const descInput = editForm.querySelector('.edit-description');
+            const typeSelect = editForm.querySelector('.edit-type');
+            
+            const newAmount = parseInt(amountInput.value);
+            const newDescription = descInput.value.trim();
+            const newType = typeSelect.value;
+            
+            // Проверяем ввод
+            if (!newAmount || newAmount <= 0) {
+                alert('Введите корректную сумму!');
+                return;
+            }
+
+            if (!newDescription) {
+                alert('Введите описание операции!');
+                return;
+            }
+            
+            const transactionIndex = transactions.findIndex(t => t.id === transactionId);
+            if (transactionIndex === -1) {
+                alert('Операция не найдена!');
+                return;
+            }
+
+            const oldTransaction = transactions[transactionIndex];
+            
+            // Временно удаляем старую операцию для пересчета баланса
+            if (oldTransaction.type === 'income') {
+                freeBalance -= oldTransaction.amount;
+            } else if (oldTransaction.type === 'expense') {
+                freeBalance += oldTransaction.amount;
+            } else if (oldTransaction.type === 'transfer') {
+                freeBalance += oldTransaction.amount;
+            }
+            
+            // Обновляем транзакцию
+            transactions[transactionIndex] = {
+                ...oldTransaction,
+                amount: newAmount,
+                description: newDescription,
+                type: newType,
+                date: new Date().toLocaleString()
+            };
+            
+            // Добавляем новую операцию в баланс
+            if (newType === 'income') {
+                freeBalance += newAmount;
+            } else if (newType === 'expense') {
+                freeBalance -= newAmount;
+            } else if (newType === 'transfer') {
+                freeBalance -= newAmount;
+            }
+            
+            editingTransactionId = null;
+            
+            // Обновляем отображение
+            updateDisplay();
+            
+            document.getElementById('foxMessage').textContent = 'Операция обновлена!';
+        }
+
+        function cancelEditTransaction(transactionId) {
+            editingTransactionId = null;
+            updateDisplay();
+        }
+
+        // Функции удаления
+        function deleteTransaction(transactionId) {
+            if (!confirm('Удалить эту операцию?')) {
+                return;
+            }
+            
+            const transactionIndex = transactions.findIndex(t => t.id === transactionId);
+            if (transactionIndex !== -1) {
+                const transaction = transactions[transactionIndex];
+                
+                // Возвращаем баланс
+                if (transaction.type === 'income') {
+                    freeBalance -= transaction.amount;
+                } else if (transaction.type === 'expense') {
+                    freeBalance += transaction.amount;
+                } else if (transaction.type === 'transfer') {
+                    freeBalance += transaction.amount;
+                }
+                
+                // Удаляем транзакцию
+                transactions.splice(transactionIndex, 1);
+                
+                // Обновляем отображение
+                updateDisplay();
+                
+                document.getElementById('foxMessage').textContent = 'Операция удалена!';
+            }
+        }
+
+        function deleteGoal(goalId) {
+            if (!confirm('Удалить эту цель? Все накопленные средства вернутся в свободные.')) {
+                return;
+            }
+            
+            const goalIndex = goals.findIndex(g => g.id === goalId);
+            if (goalIndex !== -1) {
+                const goal = goals[goalIndex];
+                
+                // Возвращаем деньги
+                if (goal.currentAmount > 0) {
+                    freeBalance += goal.currentAmount;
+                }
+                
+                // Удаляем цель
+                goals.splice(goalIndex, 1);
+                
+                // Обновляем отображение
+                updateDisplay();
+                updateTransferSelect();
+                
+                document.getElementById('foxMessage').textContent = 'Цель удалена! Деньги возвращены.';
+            }
+        }
+
+        // Функции обновления отображения
+        function updateDisplay() {
+            // Обновляем балансы
+            const totalBalance = freeBalance + goals.reduce((sum, goal) => sum + goal.currentAmount, 0);
+            
+            document.getElementById('totalBalance').textContent = totalBalance + ' ₽';
+            document.getElementById('freeBalance').textContent = 'Свободные средства: ' + freeBalance + ' ₽';
+            
+            // Обновляем историю операций
+            updateHistoryDisplay();
+            
+            // Обновляем цели
+            updateGoalsDisplay();
+            
+            // Сохраняем данные
+            saveData();
+        }
+
+        function updateHistoryDisplay() {
+            const historyElement = document.getElementById('history');
+            historyElement.innerHTML = '';
+
+            if (transactions.length === 0) {
+                historyElement.innerHTML = '<div class="transaction">Пока нет операций. Добавь первую!</div>';
+                return;
+            }
+
+            // Показываем операции в обратном порядке (новые сверху)
+            transactions.slice().reverse().forEach(trans => {
+                const transElement = document.createElement('div');
+                transElement.className = `transaction ${trans.type}`;
+                
+                let typeIcon = '💵';
+                if (trans.type === 'expense') typeIcon = '🛒';
+                if (trans.type === 'transfer') typeIcon = '🎯';
+                
+                transElement.innerHTML = `
+                    <div class="transaction-content">
+                        <div class="transaction-type">${typeIcon} ${trans.type === 'transfer' ? 'Перевод на цель' : trans.type === 'income' ? 'Доход' : 'Расход'}</div>
+                        <strong>${trans.description}</strong>
+                        <span style="color: ${trans.type === 'income' ? '#2ecc71' : trans.type === 'transfer' ? '#9b59b6' : '#e74c3c'}; font-weight: bold;">
+                            ${trans.type === 'income' ? '+' : '-'}${trans.amount} ₽
+                        </span>
+                        <br><small>${trans.date}</small>
+                    </div>
+                    <div class="transaction-actions">
+                        <button class="edit-btn" onclick="startEditTransaction('${trans.id}')">✏️</button>
+                        <button class="delete-btn" onclick="deleteTransaction('${trans.id}')">🗑️</button>
+                    </div>
+                    <div id="edit-form-${trans.id}" class="edit-form" style="display: none;">
+                        <h4>✏️ Редактировать операцию</h4>
+                        <div class="input-group">
+                            <input type="number" class="edit-amount edit-input" placeholder="Сумма">
+                            <input type="text" class="edit-description edit-input" placeholder="Описание">
+                            <select class="edit-type edit-input">
+                                <option value="income">Доход</option>
+                                <option value="expense">Расход</option>
+                                <option value="transfer">Перевод на цель</option>
+                            </select>
+                        </div>
+                        <div class="edit-buttons">
+                            <button class="save-btn" onclick="saveEditTransaction('${trans.id}')">💾 Сохранить</button>
+                            <button class="cancel-btn" onclick="cancelEditTransaction('${trans.id}')">❌ Отмена</button>
+                        </div>
+                    </div>
+                `;
+                historyElement.appendChild(transElement);
+            });
+        }
+
+        function updateGoalsDisplay() {
+            const goalsElement = document.getElementById('goals');
+            goalsElement.innerHTML = '';
+
+            if (goals.length === 0) {
+                goalsElement.innerHTML = '<div class="goal-item">Пока нет целей. Добавь первую!</div>';
+                return;
+            }
+
+            goals.forEach(goal => {
+                // Пересчитываем текущую сумму цели
+                goal.currentAmount = transactions
+                    .filter(t => t.type === 'transfer' && t.description.includes(goal.name))
+                    .reduce((sum, t) => sum + t.amount, 0);
+
+                const progress = Math.min((goal.currentAmount / goal.targetAmount) * 100, 100);
+                const remaining = goal.targetAmount - goal.currentAmount;
+                
+                const goalElement = document.createElement('div');
+                goalElement.className = 'goal-item';
+                
+                goalElement.innerHTML = `
+                    <div class="goal-content">
+                        <img src="${goal.image}" alt="${goal.name}" class="goal-image">
+                        <h4>${goal.name}</h4>
+                        <div class="goal-stats">
+                            <span>Накоплено: ${goal.currentAmount} ₽</span>
+                            <span>Цель: ${goal.targetAmount} ₽</span>
+                            <span>Осталось: ${remaining} ₽</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                        <div>Прогресс: ${progress.toFixed(1)}%</div>
+                        <small>Создана: ${goal.created}</small>
+                    </div>
+                    <div class="goal-actions">
+                        <button class="delete-btn" onclick="deleteGoal('${goal.id}')">🗑️</button>
+                    </div>
+                `;
+                goalsElement.appendChild(goalElement);
+            });
+        }
+
+        function updateTransferSelect() {
+            const select = document.getElementById('transferGoal');
+            select.innerHTML = '<option value="">Выберите цель</option>';
+            
+            goals.forEach(goal => {
+                const option = document.createElement('option');
+                option.value = goal.id;
+                option.textContent = `${goal.name} (осталось: ${goal.targetAmount - goal.currentAmount} ₽)`;
+                select.appendChild(option);
+            });
+        }
+
+        // Функции сохранения и загрузки
+        function loadSavedData() {
+            const saved = localStorage.getItem('foxMoneyData');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    freeBalance = data.freeBalance || 0;
+                    transactions = data.transactions || [];
+                    goals = data.goals || [];
+                    console.log('Данные загружены:', data);
+                    updateDisplay();
+                    updateTransferSelect();
+                } catch (e) {
+                    console.error('Ошибка при загрузке данных:', e);
+                }
+            }
+        }
+
+        function saveData() {
+            const data = {
+                freeBalance: freeBalance,
+                transactions: transactions,
+                goals: goals
+            };
+            localStorage.setItem('foxMoneyData', JSON.stringify(data));
+        }
+
+        // Автообновление сообщений лисы
+        setInterval(() => {
+            document.getElementById('foxMessage').textContent = getRandomFoxMessage();
+        }, 10000);
+    </script>
+</body>
+</html>
